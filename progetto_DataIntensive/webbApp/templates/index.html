@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Classificazione Pulsar</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Classificazione automatica di pulsar</h1>
+
+    <p class="intro">
+        Inserisci i valori delle 8 feature del dataset HTRU2.
+        L'applicazione restituisce la predizione della Logistic Regression
+        ottimizzata e del Decision Tree ottimizzato.
+    </p>
+
+    <form method="POST" action="{{ url_for('index') }}">
+
+        {% for feature in features %}
+        <div class="form-group">
+            <label for="{{ feature }}">{{ feature }}</label>
+            <input type="number" step="any" name="{{ feature }}" id="{{ feature }}" required
+                value="{{ values[feature] if values else '' }}">
+        </div>
+        {% endfor %}
+
+        <button type="submit">Classifica</button>
+    </form>
+
+    {% if result %}
+    <div class="results">
+        <h2>Risultati della classificazione</h2>
+
+        <div class="result-card">
+            <h3>Logistic Regression ottimizzata</h3>
+            <p><strong>Classe predetta:</strong> {{ result.logreg_class }}</p>
+            <p><strong>Probabilità pulsar:</strong> {{ result.logreg_probability }}%</p>
+        </div>
+
+        <div class="result-card">
+            <h3>Decision Tree ottimizzato</h3>
+            <p><strong>Classe predetta:</strong> {{ result.tree_class }}</p>
+            <p><strong>Probabilità pulsar:</strong> {{ result.tree_probability }}%</p>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
